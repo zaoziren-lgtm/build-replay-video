@@ -1,0 +1,180 @@
+{
+  "title": "十六键光阵",
+  "subtitle": "4 × 4   /   矩阵键盘",
+  "brand": "PCB LAB",
+  "mode": "模拟演示",
+  "cover": 4.8,
+  "scenes": [
+    {
+      "type": "questions",
+      "duration": 2.4,
+      "title": "16 个按键，*需要 16 根信号线吗？*",
+      "cards": [
+        "每个按键单独接线？",
+        "试试按行扫描。",
+        "列线应该走哪一层？",
+        "先画一排看看！",
+        "四行四列，刚好十六键。",
+        "最后把线路叠起来。"
+      ],
+      "caption": "给 16 个按键布线，能少用*一半引脚*吗？",
+      "note": "以下是程序生成的教学示意，未接入实际电路。"
+    },
+    {
+      "type": "challenge",
+      "duration": 1.8,
+      "title": "只用八根信号线",
+      "subtitle": "让每一颗按键都有自己的地址",
+      "caption": "先找出*行和列*。"
+    },
+    {
+      "type": "reveal",
+      "duration": 2.8,
+      "title": "十六键光阵",
+      "subtitle": "4 × 4 矩阵键盘",
+      "visual": "素材/03-叠层.png",
+      "facts": [
+        "16 个独立位置",
+        "4 行 + 4 列",
+        "上下两层走线",
+        "仅作寻址原理演示"
+      ],
+      "caption": "先看叠起来的效果，*蓝色走列，橙色走行*。",
+      "note": "示例不涉及多键冲突处理。"
+    },
+    {
+      "type": "step",
+      "duration": 3.4,
+      "phase": "行扫描",
+      "visual": "素材/01-横向.png",
+      "focus": [
+        0.715,
+        0.385
+      ],
+      "zoom": 1.35,
+      "tag": "ROW 2",
+      "heading": "行选信号",
+      "lines": [
+        "for row in 1..4",
+        "选择第 2 行",
+        "ROW 2  →  ACTIVE",
+        "同一行共用一根线"
+      ],
+      "caption": "四颗按键连成一排，*共用一根行线*。",
+      "note": "先只选中第二行。"
+    },
+    {
+      "type": "step",
+      "duration": 3.4,
+      "phase": "列扫描",
+      "visual": "素材/02-纵向.png",
+      "focus": [
+        0.58,
+        0.63
+      ],
+      "zoom": 1.42,
+      "side": "right",
+      "tag": "COL 3",
+      "heading": "读取列线",
+      "lines": [
+        "read columns",
+        "COL 3  →  ACTIVE",
+        "这根线覆盖四个位置",
+        "还需要行信号区分"
+      ],
+      "caption": "换到另一层，*从上到下*连接同一列。",
+      "note": "第 3 列在另一层，和行线交叉。"
+    },
+    {
+      "type": "step",
+      "duration": 3.6,
+      "phase": "定位",
+      "visual": "素材/03-叠层.png",
+      "focus": [
+        0.58,
+        0.385
+      ],
+      "zoom": 1.8,
+      "tag": "K07",
+      "accent": "amber",
+      "heading": "交点寻址",
+      "lines": [
+        "rows = 4, cols = 4",
+        "row = 2, col = 3",
+        "(2 − 1) × 4 + 3",
+        "KEY 07"
+      ],
+      "caption": "第二行和第三列的交点，就是*第 7 键*。",
+      "note": "从左上角开始编号。",
+      "side": "left"
+    },
+    {
+      "type": "showcase",
+      "duration": 3,
+      "phase": "叠层",
+      "visual": "素材/03-叠层.png",
+      "focus": [
+        0.58,
+        0.385
+      ],
+      "zoom": 1.08,
+      "tag": "4 × 4",
+      "caption": "按这个办法，*八根线就能区分十六个位置*。",
+      "note": "仅演示单键扫描。"
+    },
+    {
+      "type": "stack",
+      "duration": 3.8,
+      "phase": "拆解",
+      "layers": [
+        "素材/01-横向.png",
+        "素材/02-纵向.png"
+      ],
+      "labels": [
+        "L1 行线",
+        "L2 列线"
+      ],
+      "heading": "两层走线示意",
+      "caption": "把两层分开，*交叉的位置也能看清*。",
+      "note": "示意图的层间距为展示而放大。",
+      "side": "left",
+      "accent": "mint"
+    },
+    {
+      "type": "results",
+      "duration": 3.8,
+      "title": "十六键光阵 · 寻址结果",
+      "visual": "素材/03-叠层.png",
+      "metrics": [
+        [
+          "行线",
+          "4 根"
+        ],
+        [
+          "列线",
+          "4 根"
+        ],
+        [
+          "可选位置",
+          "16 个"
+        ],
+        [
+          "信号线合计",
+          "8 根"
+        ]
+      ],
+      "lines": [
+        "把 16 个位置分成 4 行和 4 列。",
+        "行号和列号一起确定按键位置。",
+        "这是走线示意，未执行 EDA 规则检查。"
+      ],
+      "caption": "矩阵省了引脚，*多键同时按下*还要单独分析。"
+    },
+    {
+      "type": "end",
+      "duration": 2,
+      "title": "十六键光阵",
+      "subtitle": "PCB LAB   /   4 × 4   /   教学示意"
+    }
+  ]
+}

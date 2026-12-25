@@ -1,0 +1,13 @@
+{
+  "name": "build-replay-video",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "description": "Render annotated split-screen engineering videos from local assets.",
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@napi-rs/canvas": "1.2.1"
+  }
+}
