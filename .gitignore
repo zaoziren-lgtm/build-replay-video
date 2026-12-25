@@ -1,0 +1,17 @@
+node_modules/
+.npm/
+.env*
+*.log
+*.mp4
+*.wav
+*.dat
+*.zip
+*.eprj3
+*.epcb2
+*.esch2
+*.step
+*.csv
+*.qc.json
+*.srt
+.DS_Store
+Thumbs.db
